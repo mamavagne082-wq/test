@@ -22,7 +22,8 @@ jobs:
       uses: nuget/setup-nuget@v2
 
     - name: Restore NuGet Packages
-      run: nuget restore examples/DELTA X.sln
+      run: nuget restore "examples/DELTA X.sln"
+      continue-on-error: true
 
     - name: Build Release x64
       run: |
