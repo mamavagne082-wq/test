@@ -1,0 +1,45 @@
+name: Build DELTA X
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Setup NuGet
+      uses: nuget/setup-nuget@v2
+
+    - name: Restore NuGet Packages
+      run: nuget restore examples/DELTA X.sln
+
+    - name: Build Release x64
+      run: |
+        msbuild "examples/DELTA X.sln" /p:Configuration=Release /p:Platform=x64 /v:minimal
+
+    - name: Build Release Win32
+      run: |
+        msbuild "examples/DELTA X.sln" /p:Configuration=Release /p:Platform=Win32 /v:minimal
+      continue-on-error: true
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: DELTA_X_Binaries
+        path: |
+          examples/example_win32_directx11/Final/
+          examples/example_win32_directx11/Release/
+          examples/Release/
+          **/*.dll
+          **/*.exe
