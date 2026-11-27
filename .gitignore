@@ -1,4 +1,4 @@
-# Visual Studio / MSBuild files
+# Visual Studio temporary files
 .vs/
 *.user
 *.suo
@@ -10,8 +10,19 @@
 *.tlog
 *.log
 *.lastbuildstate
-Debug/
-Release/
-x64/
-Win32/
-Final/
+
+# Build output directories
+/Debug/
+/Release/
+/x64/
+/Win32/
+/Final/
+examples/example_win32_directx11/Debug/
+examples/example_win32_directx11/Release/
+examples/example_win32_directx11/x64/
+examples/example_win32_directx11/Win32/
+examples/example_win32_directx11/Final/
+
+# Ensure all package files are included
+!examples/packages/
+!examples/packages/**
