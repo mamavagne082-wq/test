@@ -18,20 +18,13 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
 
-    - name: Setup NuGet
-      uses: nuget/setup-nuget@v2
-
-    - name: Restore NuGet Packages
-      run: nuget restore "examples/DELTA X.sln"
-      continue-on-error: true
-
     - name: Build Release x64
       run: |
-        msbuild "examples/DELTA X.sln" /p:Configuration=Release /p:Platform=x64 /v:minimal
+        msbuild "examples/DELTA_X.sln" /p:Configuration=Release /p:Platform=x64 /v:minimal
 
     - name: Build Release Win32
       run: |
-        msbuild "examples/DELTA X.sln" /p:Configuration=Release /p:Platform=Win32 /v:minimal
+        msbuild "examples/DELTA_X.sln" /p:Configuration=Release /p:Platform=Win32 /v:minimal
       continue-on-error: true
 
     - name: Upload Artifacts
